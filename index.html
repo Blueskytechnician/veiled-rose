@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' 'sha256-e7q7D9NsObrJh7+vIfy45X8COpnQKHYWRlsQOxfFl+A=' https://cdn.snipcart.com https://app.snipcart.com https://js.stripe.com https://m.stripe.network; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.snipcart.com; img-src 'self' data: https://cdn.snipcart.com https://q.stripe.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.snipcart.com; connect-src 'self' https://app.snipcart.com https://cdn.snipcart.com https://api.stripe.com https://m.stripe.network https://q.stripe.com; frame-src https://app.snipcart.com https://js.stripe.com https://hooks.stripe.com https://m.stripe.network; worker-src 'self' blob:; media-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' https://app.snipcart.com" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' 'sha256-98Eld+VnDGoIJPwjxZz4jqtCao7hfE8pgZ8MEzAUAdo=' https://cdn.snipcart.com https://app.snipcart.com https://js.stripe.com https://m.stripe.network; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.snipcart.com; img-src 'self' data: https://cdn.snipcart.com https://q.stripe.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.snipcart.com; connect-src 'self' https://app.snipcart.com https://cdn.snipcart.com https://api.stripe.com https://m.stripe.network https://q.stripe.com; frame-src https://app.snipcart.com https://js.stripe.com https://hooks.stripe.com https://m.stripe.network; worker-src 'self' blob:; media-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' https://app.snipcart.com" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
@@ -311,7 +311,8 @@
       .menu-panel button[aria-current="true"]::after { content: "\2713"; font-weight: 700; }
       .menu-divider { border: 0; border-top: 1px solid var(--line); margin: 10px 12px; }
 
-      .search-bar { position: relative; max-width: 34rem; margin: 22px 0 6px; }
+      .search-front { padding-top: 26px; }
+      .search-bar { position: relative; max-width: 40rem; margin: 0 auto; }
       .search-bar label {
         display: block; margin: 0 0 8px; font-size: 0.8rem; font-weight: 600;
         letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
@@ -388,6 +389,18 @@
       </div>
     </header>
 
+    <div class="wrap search-front">
+      <div class="search-bar">
+        <label for="shop-search">Search the shop</label>
+        <div class="search-row">
+          <input type="search" id="shop-search" placeholder="Try &ldquo;mushroom&rdquo;, &ldquo;poem&rdquo;, &ldquo;sticker&rdquo;&hellip;" autocomplete="off" />
+          <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>&times;</button>
+        </div>
+        <p class="search-status" id="search-status" role="status" hidden></p>
+      </div>
+    </div>
+
+
     <div class="wrap">
       <div class="facts">
         <ul>
@@ -433,14 +446,6 @@
         <div class="section-head">
           <h2>The Shop</h2>
           <p>Posters, a framed print, and a postcard from the Remembered&rsquo;s world are ready to order now, with decals, stickers, and poems on their own shelves below. Place what calls to you in your cart, and finish at checkout whenever it suits you.</p>
-          <div class="search-bar">
-            <label for="shop-search">Search the shop</label>
-            <div class="search-row">
-              <input type="search" id="shop-search" placeholder="Try &ldquo;mushroom&rdquo;, &ldquo;poem&rdquo;, &ldquo;sticker&rdquo;&hellip;" autocomplete="off" />
-              <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>&times;</button>
-            </div>
-            <p class="search-status" id="search-status" role="status" hidden></p>
-          </div>
         </div>
         <div class="no-matches" id="no-matches" hidden>
           <p>Nothing on these shelves answers to that name &mdash; yet.</p>
@@ -773,7 +778,13 @@
         });
       });
 
+      var hadQuery = false;
       input.addEventListener('input', function () {
+        var hasQuery = !!input.value.trim();
+        if (hasQuery && !hadQuery) {
+          document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+        }
+        hadQuery = hasQuery;
         if (input.value.trim() && activeCat !== 'all') {
           activeCat = 'all';
           filterBtns.forEach(function (b) {
