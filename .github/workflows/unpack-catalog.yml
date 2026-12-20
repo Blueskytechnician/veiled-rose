@@ -1,0 +1,40 @@
+name: Unpack catalog
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract catalog images
+        run: |
+          set -eux
+          unzip -l catalog-images.zip
+          rm -rf _unzipped catalog-images
+          mkdir -p _unzipped catalog-images
+          unzip -q catalog-images.zip -d _unzipped
+          find _unzipped -maxdepth 3 -type f | head -n 20
+          if [ -d _unzipped/images ]; then
+            cp -a _unzipped/images/. catalog-images/
+          elif [ -d _unzipped/catalog-images ]; then
+            cp -a _unzipped/catalog-images/. catalog-images/
+          else
+            find _unzipped -type f \( -iname '*.webp' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \) -exec cp -a {} catalog-images/ \;
+          fi
+          if [ ! -f feed.csv ] && [ -f _unzipped/feed.csv ]; then cp _unzipped/feed.csv feed.csv; fi
+          count=$(find catalog-images -type f | wc -l)
+          echo "catalog-images file count: $count"
+          ls catalog-images | head -n 20
+          test "$count" -ge 109
+          test -f catalog-images/000.webp
+          test -f catalog-images/108.webp
+          test -f feed.csv
+          rm -rf _unzipped catalog-images.zip .github/workflows/unpack-catalog.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Add catalog images and feed"
+          git push
