@@ -14,8 +14,8 @@
     <meta property="og:description" content="Gill & Thorn — Hand-drawn botanicals from the wayward clearing. A quiet shop of art and literature by the Remembered: posters, postcards, greeting cards, magnets, stickers, decals and poems, made to order." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://blueskytechnician.github.io/veiled-rose/" />
-    <meta property="og:site_name" content="Gill & Thorn" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:site_name" content="Gill & Thorn" /><meta property="og:image" content="https://blueskytechnician.github.io/veiled-rose/gill-thorn-hero.jpg" /><meta property="og:image:alt" content="Gill &amp; Thorn specimen rose with crimson petals, electric blue underside and thorny stem" /><link rel="icon" type="image/jpeg" href="gill-thorn-hero.jpg" /><link rel="apple-touch-icon" href="gill-thorn-hero.jpg" />
+    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://blueskytechnician.github.io/veiled-rose/gill-thorn-hero.jpg" /><meta name="twitter:image:alt" content="Gill &amp; Thorn specimen rose with crimson petals, electric blue underside and thorny stem" />
     <meta name="twitter:title" content="Gill & Thorn | Hand-drawn botanicals" />
     <meta name="twitter:description" content="Gill & Thorn — Hand-drawn botanicals from the wayward clearing. A quiet shop of art and literature by the Remembered: posters, postcards, greeting cards, magnets, stickers, decals and poems, made to order." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -149,12 +149,12 @@
         .btn-solid { color: #2a0e14; }
       }
       .hero-art {
-        border-radius: 999px 999px 18px 18px;
+        border-radius: 18px;
         overflow: hidden; box-shadow: var(--shadow);
         border: 1px solid var(--line);
         max-width: 480px; margin: 0 auto; width: 100%;
       }
-      .hero-art img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 4.6; }
+      .hero-art img { width: 100%; max-width: 100%; height: auto; display: block; object-fit: contain; aspect-ratio: 1280 / 1904; }
       .hero-caption {
         text-align: center; color: var(--ink-soft); font-size: 0.9rem;
         font-style: italic; font-family: "Cormorant Garamond", Georgia, serif;
@@ -395,7 +395,7 @@
           <a class="btn btn-ghost" href="#tea-room">Visit the Tea Room</a>
         </div>
       </div>
-    </header>
+    <figure class="hero-art"><img src="gill-thorn-hero.jpg" alt="Gill &amp; Thorn specimen rose with crimson petals, electric blue underside and thorny stem" width="1280" height="1904" fetchpriority="high" decoding="async" /></figure></header>
 
     <div class="wrap search-front">
       <div class="search-bar">
