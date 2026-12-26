@@ -60,6 +60,19 @@ article,.card{
   border:1px solid rgba(7,31,92,.20)!important;border-radius:18px!important;
   box-shadow:inset 0 5px 0 var(--gt-crimson),inset 0 8px 0 var(--gt-blue),0 12px 30px rgba(32,19,26,.10)!important;
   background:linear-gradient(180deg,#fff,rgba(255,250,244,.96))!important}
+
+/* Whitewashed turquoise correction: pale turquoise everywhere */
+:root{--gt-turquoise:#d9f6f1;--gt-paper:#d9f6f1;--bg:#d9f6f1!important;--bg-soft:#d9f6f1!important;--surface:#d9f6f1!important;--cell:#d9f6f1!important;--gt-gold-pale:#d9f6f1}
+html,body,header,main,section,article,footer,nav,details,summary,dialog,.wrap,.hero,.topnav,.menu-panel,#menu-panel,.section-head,.shelf-block,.search-front,.search-bar,.card,.card-body,.shop-media,.shop-grid,.no-matches,#please-share,#please-share details,#legal,.snipcart-modal,.snipcart-modal__container,h1,h2,h3,h4,h5,h6,.tagline,[class*="tagline"],.subtitle,.hero-subtitle,input,select,textarea,.btn-ghost,.btn-secondary,.btn-outline{background:#d9f6f1!important;background-image:none!important}
+h1,h2{color:#7f0013!important}h3,h4,h5,h6{color:#071f5c!important}
+/* Hamburger menu: blocked turquoise blocks/panels, all text black */
+.menu-panel,#menu-panel{background:#d9f6f1!important;color:#000!important;border:2px solid #000!important}
+.menu-panel *,#menu-panel *{color:#000!important;text-shadow:none!important}
+.menu-panel .menu-head,#menu-panel .menu-head,.menu-head{background:#40e0d0!important;color:#000!important;border:2px solid #000!important;border-radius:10px;padding:.55rem .8rem;margin:.7rem 0 .45rem}
+.menu-panel a,.menu-panel button,#menu-panel a,#menu-panel button{display:block;background:#8fe8db!important;color:#000!important;border:2px solid #000!important;border-radius:10px;padding:.65rem .85rem;margin:.35rem 0;font-weight:700}
+.menu-panel a:hover,.menu-panel button:hover,#menu-panel a:hover,#menu-panel button:hover{background:#40e0d0!important;color:#000!important}
+.menu-panel .menu-close,#menu-panel .menu-close,.menu-close{background:#40e0d0!important;color:#000!important;border:2px solid #000!important}
+@media (prefers-color-scheme:dark){html,body,header,main,section,article,footer,nav,.menu-panel,#menu-panel,.card,.card-body,#please-share,#legal,h1,h2,h3,h4,h5,h6,.tagline{background:#d9f6f1!important;background-image:none!important}.menu-panel a,.menu-panel button{background:#8fe8db!important;color:#000!important}.menu-panel *,#menu-panel *{color:#000!important}}
 article:nth-of-type(even),.card:nth-of-type(even){
   box-shadow:inset 0 5px 0 var(--gt-blue),inset 0 8px 0 var(--gt-crimson),0 12px 30px rgba(32,19,26,.10)!important}
 blockquote{border-left:5px solid var(--gt-crimson)!important;color:var(--gt-navy)!important;font-style:italic}
@@ -178,3 +191,17 @@ button:not(.snipcart-modal__close),.btn,a.btn,.button,a.button,.cta,a.cta{backgr
 footer{border-top-color:#b3001b!important;box-shadow:inset 0 4px 0 #b3001b,inset 0 7px 0 #0038d0!important}
 nav{border-image:none!important}
 @media (prefers-color-scheme:dark){html,body,header,main,section,article,footer,nav,.menu-panel,#menu-panel,.card,.card-body,#please-share,#legal,h1,h2,h3,h4,h5,h6,.tagline{background:#40e0d0!important;background-image:none!important;color:#14201f!important}p,li,.lede,.desc,.format,figcaption{color:#14201f!important}}
+
+/* Whitewashed turquoise correction: pale turquoise everywhere */
+:root{--gt-turquoise:#d9f6f1;--gt-paper:#d9f6f1;--bg:#d9f6f1!important;--bg-soft:#d9f6f1!important;--surface:#d9f6f1!important;--cell:#d9f6f1!important;--gt-gold-pale:#d9f6f1}
+html,body,header,main,section,article,footer,nav,details,summary,dialog,.wrap,.hero,.topnav,.menu-panel,#menu-panel,.section-head,.shelf-block,.search-front,.search-bar,.card,.card-body,.shop-media,.shop-grid,.no-matches,#please-share,#please-share details,#legal,.snipcart-modal,.snipcart-modal__container,h1,h2,h3,h4,h5,h6,.tagline,[class*="tagline"],.subtitle,.hero-subtitle,input,select,textarea,.btn-ghost,.btn-secondary,.btn-outline{background:#d9f6f1!important;background-image:none!important}
+h1,h2{color:#7f0013!important}h3,h4,h5,h6{color:#071f5c!important}
+.eyebrow,.kicker,.card-cat,.category,.cat-label,.status{background:#d9f6f1!important}
+#please-share h2,#please-share summary{background:#d9f6f1!important;color:#7f0013!important}
+/* Hamburger menu: blocked turquoise blocks/panels, all text black */
+.menu-panel,#menu-panel{background:#d9f6f1!important;color:#000!important;border:2px solid #000!important}
+.menu-panel *,#menu-panel *{color:#000!important;text-shadow:none!important}
+.menu-panel .menu-head,#menu-panel .menu-head{background:#40e0d0!important;color:#000!important;border:2px solid #000!important;border-radius:10px;padding:.55rem .8rem;margin:.7rem 0 .45rem}
+.menu-panel a,.menu-panel button,#menu-panel a,#menu-panel button{display:block;background:#8fe8db!important;color:#000!important;border:2px solid #000!important;border-radius:10px;padding:.65rem .85rem;margin:.35rem 0;font-weight:700}
+.menu-panel a:hover,.menu-panel button:hover,#menu-panel a:hover,#menu-panel button:hover{background:#40e0d0!important;color:#000!important}
+@media (prefers-color-scheme:dark){html,body,header,main,section,article,footer,nav,.menu-panel,#menu-panel,.card,.card-body,#please-share,#legal,h1,h2,h3,h4,h5,h6,.tagline{background:#d9f6f1!important;background-image:none!important}.menu-panel a,.menu-panel button{background:#8fe8db!important;color:#000!important}.menu-panel *,#menu-panel *{color:#000!important}}
