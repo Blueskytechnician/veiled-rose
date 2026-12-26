@@ -205,3 +205,38 @@ h1,h2{color:#7f0013!important}h3,h4,h5,h6{color:#071f5c!important}
 .menu-panel a,.menu-panel button,#menu-panel a,#menu-panel button{display:block;background:#8fe8db!important;color:#000!important;border:2px solid #000!important;border-radius:10px;padding:.65rem .85rem;margin:.35rem 0;font-weight:700}
 .menu-panel a:hover,.menu-panel button:hover,#menu-panel a:hover,#menu-panel button:hover{background:#40e0d0!important;color:#000!important}
 @media (prefers-color-scheme:dark){html,body,header,main,section,article,footer,nav,.menu-panel,#menu-panel,.card,.card-body,#please-share,#legal,h1,h2,h3,h4,h5,h6,.tagline{background:#d9f6f1!important;background-image:none!important}.menu-panel a,.menu-panel button{background:#8fe8db!important;color:#000!important}.menu-panel *,#menu-panel *{color:#000!important}}
+
+/* FINAL: blue-gray and crimson backgrounds everything; Tea Room only whitewashed teal */
+:root{--bg:#a9bccd!important;--bg-soft:#a9bccd!important;--surface:#c3d0de!important;--cell:#c3d0de!important;--gt-paper:#a9bccd;--ink:#101820!important;--ink-soft:#243447!important}
+html,body,header,main,.wrap,.hero,.topnav,nav{background:#a9bccd!important;background-image:none!important;color:#101820!important}
+section,.shelf-block,.section-head,.search-front,.search-bar,#legal{background:#a9bccd!important;background-image:none!important;color:#101820!important}
+main>section:nth-of-type(even),#about,#please-share{background:#8f0016!important;background-image:none!important;color:#fff!important}
+main>section:nth-of-type(even) p,main>section:nth-of-type(even) li,#about p,#about li,#please-share p,#please-share li{color:#fff!important}
+main>section:nth-of-type(even) a,#about a,#please-share a{color:#fff!important;text-decoration:underline}
+h1{background:#a9bccd!important;background-image:none!important;color:#071f5c!important}
+h2{background:#8f0016!important;background-image:none!important;color:#fff!important;padding:.35em .6em;border-radius:10px}
+h3,h4,h5,h6{background:#a9bccd!important;background-image:none!important;color:#071f5c!important}
+article,.card,.card-body,.shop-media{background:#c3d0de!important;background-image:none!important;color:#101820!important}
+article p,article li,.card p,.card li,.desc,.format,figcaption{color:#101820!important}
+article h3,.card h3,article h4,.card h4{background:#c3d0de!important;color:#7f0013!important}
+input,select,textarea{background:#c3d0de!important;color:#101820!important;border-color:#071f5c!important}
+.tagline,[class*="tagline"],.subtitle,.hero-subtitle{background:#8f0016!important;background-image:none!important;color:#fff!important;border-color:#071f5c!important}
+footer{background:#8f0016!important;background-image:none!important;color:#fff!important}
+footer p,footer li,footer a{color:#fff!important}
+footer h2,footer h3,footer h4{background:#8f0016!important;color:#fff!important}
+#please-share details{background:#a9bccd!important;color:#101820!important}
+#please-share summary{background:#a9bccd!important;color:#7f0013!important}
+#please-share details p,#please-share details li,#please-share details a{color:#101820!important}
+.over{display:none!important}
+/* Tea Room ONLY whitewashed teal */
+#tea-room,#tea-room section,#tea-room article,#tea-room .card,#tea-room .card-body,#tea-room details{background:#d9f6f1!important;background-image:none!important;color:#101820!important}
+#tea-room h2{background:#d9f6f1!important;color:#7f0013!important}
+#tea-room h3,#tea-room h4{background:#d9f6f1!important;color:#071f5c!important}
+#tea-room p,#tea-room li{color:#101820!important}
+/* Hamburger: turquoise blocks, black wording */
+.menu-panel,#menu-panel{background:#a9bccd!important;background-image:none!important;color:#000!important;border:2px solid #000!important}
+.menu-panel *,#menu-panel *{color:#000!important;text-shadow:none!important}
+.menu-panel .menu-head,#menu-panel .menu-head{background:#40e0d0!important;color:#000!important;border:2px solid #000!important;border-radius:10px;padding:.55rem .8rem;margin:.7rem 0 .45rem}
+.menu-panel a,.menu-panel button,#menu-panel a,#menu-panel button{display:block;background:#8fe8db!important;background-image:none!important;color:#000!important;border:2px solid #000!important;border-radius:10px;padding:.65rem .85rem;margin:.35rem 0;font-weight:700;text-decoration:none!important}
+.menu-panel a:hover,.menu-panel button:hover{background:#40e0d0!important;color:#000!important}
+@media (prefers-color-scheme:dark){html,body,header,main,section,.hero,.topnav{background:#a9bccd!important;background-image:none!important;color:#101820!important}main>section:nth-of-type(even),#about,#please-share,footer{background:#8f0016!important;color:#fff!important}#tea-room{background:#d9f6f1!important;color:#101820!important}.menu-panel{background:#a9bccd!important}.menu-panel a,.menu-panel button{background:#8fe8db!important;color:#000!important}.menu-panel *{color:#000!important}}
