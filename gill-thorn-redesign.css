@@ -135,3 +135,18 @@ footer{border-top-color:#b8860b!important;box-shadow:inset 0 4px 0 #dc143c,inset
 .menu-panel a,.menu-panel button{background:transparent!important;color:#071f5c!important;border-color:transparent!important;box-shadow:none!important}
 .menu-panel a:hover,.menu-panel button:hover{background:rgba(246,211,101,.25)!important;color:#8f0016!important;transform:none}
 @media (prefers-color-scheme:dark){.tagline,[class*="tagline"]{color:#fff!important;background:linear-gradient(90deg,rgba(220,20,60,.28),rgba(20,16,8,.96) 45%,rgba(7,31,92,.45))!important}}
+/* Title spans in the pages are inline-styled; target them directly. */
+h1>span:first-of-type,.foot-name>span:first-of-type{
+  text-transform:uppercase!important;font-style:italic!important;font-weight:800!important;
+  background:linear-gradient(180deg,#fff8c9 0%,#f6d365 22%,#b8860b 42%,#dc143c 58%,#8f0016 78%,#f0c75e 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:transparent!important;text-shadow:none!important;
+  filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 5px 8px rgba(143,0,22,.35))}
+h1>span:last-of-type,.foot-name>span:last-of-type{
+  font-style:italic!important;font-weight:800!important;
+  background:linear-gradient(180deg,#fff8c9 0%,#f6d365 22%,#b8860b 42%,#1769ff 58%,#071f5c 80%,#f0c75e 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:transparent!important;text-shadow:none!important;
+  filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 5px 8px rgba(7,31,92,.35))}
+.brand>span:first-of-type{text-transform:uppercase!important;font-style:italic!important;color:#8f0016!important}
+.brand>span:last-of-type{font-style:italic!important;color:#071f5c!important}
