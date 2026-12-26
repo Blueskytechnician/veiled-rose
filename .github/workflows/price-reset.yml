@@ -1,0 +1,24 @@
+name: price-reset
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 gill-thorn-price-reset-transform.py
+          sed -i 's/Printful/our trusted production partners/g' index.html products.html feed.csv
+          sed -i 's/\r$//' feed.csv
+          echo products-buttons $(grep -o 'snipcart-add-item' products.html | wc -l)
+          echo index-buttons $(grep -o 'snipcart-add-item' index.html | wc -l)
+          echo feed-rows $(($(wc -l < feed.csv)-1))
+          grep -i -n 'printful\|free shipping\|No separate shipping' index.html products.html feed.csv || true
+          grep -n 'Shipping is charged separately' index.html products.html || true
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git rm -q gill-thorn-price-reset-transform.py gill-thorn-price-reset-40pct-2026-12-25.csv .github/workflows/price-reset.yml
+          git add index.html products.html feed.csv
+          git commit -m 'Reset prices to 40% margin; shipping paid by customer separately'
+          git push
