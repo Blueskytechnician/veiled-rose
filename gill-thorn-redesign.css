@@ -100,3 +100,38 @@ footer a{color:var(--gt-blue)!important}footer a:hover{color:var(--gt-crimson)!i
   button,.btn,a.btn{min-height:44px}
 }
 @media (prefers-reduced-motion:reduce){button,.btn{transition:none}}
+/* Exact title: GILL & Thorn — italic gold chrome, crimson and dark blue.
+   Gold chrome is mixed across headings, rules, cards and buttons. */
+:root{--gt-gold:#b8860b;--gt-gold-bright:#f6d365;--gt-gold-pale:#fff3b0;--gold:#9a6b00}
+h1{color:#8f0016!important}
+h1 .brand-gill,.brand-gill{
+  text-transform:uppercase!important;font-style:italic!important;font-weight:800!important;
+  background:linear-gradient(180deg,#fff8c9 0%,#f6d365 22%,#b8860b 42%,#dc143c 58%,#8f0016 78%,#f0c75e 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:transparent!important;text-shadow:none!important;
+  filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 5px 8px rgba(143,0,22,.35))}
+h1 .brand-thorn,.brand-thorn{
+  font-style:italic!important;font-weight:800!important;
+  background:linear-gradient(180deg,#fff8c9 0%,#f6d365 22%,#b8860b 42%,#1769ff 58%,#071f5c 80%,#f0c75e 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:transparent!important;text-shadow:none!important;
+  filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 5px 8px rgba(7,31,92,.35))}
+/* Art and illustrations line directly underneath: prominent and elegant */
+.tagline,[class*="tagline"],.subtitle,.hero-subtitle{
+  border-top:3px solid var(--gt-gold-bright);border-bottom:3px solid var(--gt-gold);
+  background:linear-gradient(90deg,rgba(220,20,60,.14),rgba(255,248,201,.96) 42%,rgba(7,31,92,.16))!important;
+  color:#071f5c!important}
+/* Gold chrome mix across the board */
+h2{background:linear-gradient(90deg,#dc143c,#f6d365 48%,#071f5c) left bottom/9rem 5px no-repeat!important}
+.eyebrow,[class*="eyebrow"],.kicker{color:#8a5a00!important}
+article,.card{box-shadow:inset 0 5px 0 #dc143c,inset 0 8px 0 #f6d365,inset 0 11px 0 #071f5c,0 12px 30px rgba(32,19,26,.12)!important}
+button:not(.snipcart-modal__close),.btn,a.btn,.button,a.button,.cta,a.cta{
+  background:linear-gradient(135deg,#8f0016,#dc143c 38%,#b8860b 72%,#071f5c)!important;border-color:#8a5a00!important}
+button:not(.snipcart-modal__close):hover,.btn:hover,a.btn:hover{
+  background:linear-gradient(135deg,#071f5c,#1769ff 38%,#f6d365 72%,#dc143c)!important}
+nav{border-image:linear-gradient(90deg,#dc143c,#f6d365,#fff,#f6d365,#071f5c) 1!important}
+footer{border-top-color:#b8860b!important;box-shadow:inset 0 4px 0 #dc143c,inset 0 7px 0 #071f5c!important}
+.menu-btn span,.menu-button span,button[aria-label="Open menu"] span{background:#fff!important}
+.menu-panel a,.menu-panel button{background:transparent!important;color:#071f5c!important;border-color:transparent!important;box-shadow:none!important}
+.menu-panel a:hover,.menu-panel button:hover{background:rgba(246,211,101,.25)!important;color:#8f0016!important;transform:none}
+@media (prefers-color-scheme:dark){.tagline,[class*="tagline"]{color:#fff!important;background:linear-gradient(90deg,rgba(220,20,60,.28),rgba(20,16,8,.96) 45%,rgba(7,31,92,.45))!important}}
