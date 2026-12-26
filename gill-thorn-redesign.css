@@ -140,3 +140,5 @@ h1 span:first-child,h1>*:first-child{color:#b3122e!important;font-style:normal!i
 h1 span:last-child,h1>*:last-child{color:#1447c8!important;font-style:italic!important}
 nav.topnav{padding:10px 14px!important;min-height:0!important;height:auto!important;margin:14px auto 6px!important;max-width:1120px}
 .lede~.lede{background:transparent!important;border:none!important;box-shadow:none!important;padding:0 18px;font-size:clamp(1.15rem,2vw,1.4rem)!important}
+
+.menu-panel button,.nav-menu button{display:block;width:100%;background:#5eead4!important;color:#000000!important;border:1px solid #14b8a6!important;border-radius:8px;font-weight:700!important;text-shadow:none!important}
