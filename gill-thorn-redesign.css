@@ -1,0 +1,102 @@
+/* Gill & Thorn — elegant crimson / electric-navy redesign.
+   Original textile-inspired layer: woven thread lines, serif italics,
+   white-outlined wordmark. Content, prices, feed and animations untouched. */
+:root{
+  --gt-crimson:#b3001b; --gt-crimson-deep:#7f0013;
+  --gt-blue:#0038d0; --gt-navy:#071f5c; --gt-electric:#1769ff;
+  --gt-ink:#20131a; --gt-paper:#fffaf4;
+  --gold:#0038d0; /* retire bland gold accents in favour of navy */
+  --accent:#b3001b;
+}
+html{scroll-behavior:smooth}
+body{
+  color:var(--gt-ink);
+  background-image:
+    repeating-linear-gradient(90deg,rgba(179,0,27,.035) 0 1px,transparent 1px 7px),
+    repeating-linear-gradient(0deg,rgba(0,56,208,.035) 0 1px,transparent 1px 7px);
+}
+::selection{background:var(--gt-crimson);color:#fff}
+
+/* Wordmark: Gill crimson italic, & Thorn electric/navy italic, white outline */
+h1{font-style:italic!important;letter-spacing:.01em}
+h1 .brand-gill,.brand-gill{color:var(--gt-crimson)!important;font-style:italic!important;
+  text-shadow:1.5px 0 0 #fff,-1.5px 0 0 #fff,0 1.5px 0 #fff,0 -1.5px 0 #fff,
+  1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,0 4px 14px rgba(179,0,27,.28)}
+h1 .brand-thorn,.brand-thorn{color:var(--gt-blue)!important;font-style:italic!important;
+  text-shadow:1.5px 0 0 #fff,-1.5px 0 0 #fff,0 1.5px 0 #fff,0 -1.5px 0 #fff,
+  1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,0 4px 14px rgba(0,56,208,.30)}
+h1 em{color:var(--gt-crimson)!important;font-style:italic!important;
+  text-shadow:1px 0 0 #fff,-1px 0 0 #fff,0 1px 0 #fff,0 -1px 0 #fff}
+
+/* Prominent line directly under the name — not small, not gold */
+.tagline,[class*="tagline"],.subtitle,.hero-subtitle{
+  display:block;max-width:44rem;margin:1.1rem 0 1.4rem;padding:.85rem 1.1rem;
+  font-family:"Cormorant Garamond",Georgia,serif!important;
+  font-size:clamp(1.45rem,3.4vw,2.05rem)!important;line-height:1.25!important;
+  font-weight:700!important;font-style:italic;color:var(--gt-navy)!important;
+  background:linear-gradient(90deg,rgba(179,0,27,.10),rgba(255,255,255,.92) 38%,rgba(0,56,208,.12));
+  border-left:6px solid var(--gt-crimson);border-right:6px solid var(--gt-blue);
+  border-radius:14px;box-shadow:0 10px 28px rgba(7,31,92,.14),inset 0 0 0 1px rgba(255,255,255,.9);
+  text-shadow:1px 0 0 #fff,-1px 0 0 #fff,0 1px 0 #fff,0 -1px 0 #fff}
+
+/* Eyebrows / categories / labels: crimson-to-blue, never gold */
+.eyebrow,[class*="eyebrow"],.kicker,.card-cat,.category,.cat-label,label{
+  color:var(--gt-crimson)!important;font-weight:800!important;letter-spacing:.18em}
+article .eyebrow,article [class*="cat"],article .category{color:var(--gt-blue)!important}
+
+/* Headings throughout */
+h2{color:var(--gt-crimson-deep)!important;font-style:italic!important;
+  padding-bottom:.35rem;background:linear-gradient(90deg,var(--gt-crimson),var(--gt-electric)) left bottom/7.5rem 4px no-repeat}
+h3{color:var(--gt-navy)!important;font-style:italic!important}
+h2 em,h3 em{color:var(--gt-blue)!important}
+p,li{line-height:1.65}
+a{color:var(--gt-blue);text-underline-offset:3px}
+a:hover{color:var(--gt-crimson)}
+strong{color:var(--gt-navy)}
+
+/* Sections & cards: stitched textile edge */
+section{border-top:2px solid rgba(179,0,27,.16)}
+article,.card{
+  border:1px solid rgba(7,31,92,.20)!important;border-radius:18px!important;
+  box-shadow:inset 0 5px 0 var(--gt-crimson),inset 0 8px 0 var(--gt-blue),0 12px 30px rgba(32,19,26,.10)!important;
+  background:linear-gradient(180deg,#fff,rgba(255,250,244,.96))!important}
+article:nth-of-type(even),.card:nth-of-type(even){
+  box-shadow:inset 0 5px 0 var(--gt-blue),inset 0 8px 0 var(--gt-crimson),0 12px 30px rgba(32,19,26,.10)!important}
+blockquote{border-left:5px solid var(--gt-crimson)!important;color:var(--gt-navy)!important;font-style:italic}
+
+/* Buttons: crimson primary, navy on hover; clear white text */
+button:not(.snipcart-modal__close),.btn,a.btn,.button,a.button,.cta,a.cta{
+  border:2px solid var(--gt-crimson-deep)!important;border-radius:999px!important;
+  background:linear-gradient(135deg,var(--gt-crimson),var(--gt-crimson-deep))!important;
+  color:#fff!important;font-weight:800!important;letter-spacing:.02em;
+  box-shadow:0 8px 20px rgba(179,0,27,.28);transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+button:not(.snipcart-modal__close):hover,.btn:hover,a.btn:hover,.button:hover,.cta:hover{
+  background:linear-gradient(135deg,var(--gt-electric),var(--gt-navy))!important;
+  border-color:var(--gt-navy)!important;box-shadow:0 10px 24px rgba(0,56,208,.32);transform:translateY(-1px)}
+.btn-secondary,.btn-outline,a.btn-secondary{background:#fff!important;color:var(--gt-navy)!important;border-color:var(--gt-blue)!important}
+.btn-secondary:hover,.btn-outline:hover{background:var(--gt-blue)!important;color:#fff!important}
+:focus-visible{outline:3px solid var(--gt-electric)!important;outline-offset:3px}
+
+/* Nav, search, footer, prices (values unchanged) */
+nav{border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--gt-crimson),#fff,var(--gt-blue)) 1}
+input,select,textarea{border:2px solid rgba(0,56,208,.45)!important;border-radius:999px!important;color:var(--gt-ink)!important;background:#fff!important}
+input:focus,select:focus,textarea:focus{border-color:var(--gt-crimson)!important}
+.price,[class*="price"]{color:var(--gt-crimson-deep)!important;font-weight:900!important}
+footer{border-top:5px solid var(--gt-navy)!important;box-shadow:inset 0 4px 0 var(--gt-crimson)}
+footer a{color:var(--gt-blue)!important}footer a:hover{color:var(--gt-crimson)!important}
+
+/* Dark mode: brighter thread colours, still readable */
+@media (prefers-color-scheme:dark){
+  :root{--gt-crimson:#ff4d67;--gt-crimson-deep:#ff8296;--gt-blue:#7db0ff;--gt-navy:#bcd4ff;--gt-ink:#f7eef2;--gold:#7db0ff}
+  body{color:#f7eef2}
+  .tagline,[class*="tagline"],.subtitle{background:linear-gradient(90deg,rgba(255,77,103,.20),rgba(10,18,48,.94) 45%,rgba(23,105,255,.24));color:#fff!important;text-shadow:none}
+  article,.card{background:linear-gradient(180deg,#1b1424,#120e1c)!important;border-color:rgba(125,176,255,.35)!important}
+  h2{color:#ff8296!important}h3,strong{color:#bcd4ff!important}
+  input,select,textarea{background:#171126!important;color:#fff!important}
+}
+@media (max-width:640px){
+  .tagline,[class*="tagline"],.subtitle{font-size:1.35rem!important;padding:.75rem .85rem;border-left-width:5px;border-right-width:5px}
+  h1{line-height:1.05!important}
+  button,.btn,a.btn{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){button,.btn{transition:none}}
