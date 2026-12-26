@@ -135,3 +135,8 @@ footer a:hover{color:var(--crimson)!important}
 .status{background:#ccfbf1!important;color:#000000!important;border:1px solid #5eead4}
 .chip,.badge,.pill{background:#eef6fb!important;color:#10202e!important;border:1px solid #c9d6e2}
 @media (prefers-color-scheme:dark){:root{--bg:#e3eff7;--bg-soft:#eef6fb;--surface:#ffffff;--paper:#ffffff;--ink:#10202e;--ink-soft:#3d5266;--line:#c9d6e2;--rose:#b3122e;--rose-bright:#c81e3a;--rose-soft:#fde8ec;--plum:#ffffff;--teal:#0b5d54;--gold:#1447c8;--found:#0b5d54;--cell:#ffffff;--cell-line:#c9d6e2}body{background:#e3eff7!important;color:#10202e!important}}
+
+h1 span:first-child,h1>*:first-child{color:#b3122e!important;font-style:normal!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.04em}
+h1 span:last-child,h1>*:last-child{color:#1447c8!important;font-style:italic!important}
+nav.topnav{padding:10px 14px!important;min-height:0!important;height:auto!important;margin:14px auto 6px!important;max-width:1120px}
+.lede~.lede{background:transparent!important;border:none!important;box-shadow:none!important;padding:0 18px;font-size:clamp(1.15rem,2vw,1.4rem)!important}
