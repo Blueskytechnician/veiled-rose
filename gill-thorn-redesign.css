@@ -1,242 +1,124 @@
-/* Gill & Thorn — elegant crimson / electric-navy redesign.
-   Original textile-inspired layer: woven thread lines, serif italics,
-   white-outlined wordmark. Content, prices, feed and animations untouched. */
+/* Gill & Thorn — clean professional redesign (GitHub-inspired layout).
+   Crimson outer layer, washed-blue inner layer, light readable surfaces.
+   Content, products, prices and animations are untouched. */
 :root{
-  --gt-crimson:#b3001b; --gt-crimson-deep:#7f0013;
-  --gt-blue:#0038d0; --gt-navy:#071f5c; --gt-electric:#1769ff;
-  --gt-ink:#20131a; --gt-paper:#fffaf4;
-  --gold:#0038d0; /* retire bland gold accents in favour of navy */
-  --accent:#b3001b;
+  color-scheme:light only;
+  --crimson:#b3122e; --crimson-dark:#8f0e24;
+  --blue:#1447c8; --ink:#10202e; --muted:#3d5266;
+  --washed:#e3eff7; --card:#ffffff; --border:#c9d6e2;
+  --teal-wash:#e7f5f1; --turquoise:#5eead4;
+  --bg:#e3eff7; --paper:#ffffff; --gold:#1447c8; --accent:#b3122e;
+  --gt-crimson:#b3122e; --gt-blue:#1447c8; --gt-ink:#10202e;
 }
-html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+html{background:var(--crimson)!important;scroll-behavior:smooth}
 body{
-  color:var(--gt-ink);
-  background-image:
-    repeating-linear-gradient(90deg,rgba(179,0,27,.035) 0 1px,transparent 1px 7px),
-    repeating-linear-gradient(0deg,rgba(0,56,208,.035) 0 1px,transparent 1px 7px);
+  margin:14px!important;width:auto!important;max-width:none!important;
+  min-height:calc(100vh - 28px);
+  background:var(--washed)!important;color:var(--ink)!important;
+  border:2px solid #ffffff;border-radius:16px;overflow-x:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif!important;
+  font-size:17px;line-height:1.6;
 }
-::selection{background:var(--gt-crimson);color:#fff}
-
-/* Wordmark: Gill crimson italic, & Thorn electric/navy italic, white outline */
-h1{font-style:italic!important;letter-spacing:.01em}
-h1 .brand-gill,.brand-gill{color:var(--gt-crimson)!important;font-style:italic!important;
-  text-shadow:1.5px 0 0 #fff,-1.5px 0 0 #fff,0 1.5px 0 #fff,0 -1.5px 0 #fff,
-  1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,0 4px 14px rgba(179,0,27,.28)}
-h1 .brand-thorn,.brand-thorn{color:var(--gt-blue)!important;font-style:italic!important;
-  text-shadow:1.5px 0 0 #fff,-1.5px 0 0 #fff,0 1.5px 0 #fff,0 -1.5px 0 #fff,
-  1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,0 4px 14px rgba(0,56,208,.30)}
-h1 em{color:var(--gt-crimson)!important;font-style:italic!important;
-  text-shadow:1px 0 0 #fff,-1px 0 0 #fff,0 1px 0 #fff,0 -1px 0 #fff}
-
-/* Prominent line directly under the name — not small, not gold */
+::selection{background:var(--crimson);color:#fff}
+main,header,footer,section{color:var(--ink)}
+main{max-width:1120px;margin:0 auto;padding:0 20px 8px}
+p,li{color:var(--ink);line-height:1.65}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{color:var(--crimson)}
+strong{color:var(--ink)}
+/* No gold eyebrow above the title */
+.over,.eyebrow,[class*="eyebrow"],.kicker{display:none!important}
+/* Title: GILL crimson, & Thorn blue italic, art line underneath */
+h1{font-family:"Cormorant Garamond",Georgia,serif!important;line-height:1.05!important;text-shadow:none!important}
+h1 .brand-gill,.brand-gill{color:var(--crimson)!important;font-style:normal!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.04em;text-shadow:none!important}
+h1 .brand-thorn,.brand-thorn{color:var(--blue)!important;font-style:italic!important;font-weight:600!important;text-shadow:none!important}
+h1 em{color:var(--blue)!important;font-style:italic!important;text-shadow:none!important}
 .tagline,[class*="tagline"],.subtitle,.hero-subtitle{
-  display:block;max-width:44rem;margin:1.1rem 0 1.4rem;padding:.85rem 1.1rem;
+  display:block;max-width:46rem;margin:14px 0 18px;padding:14px 18px;
+  background:#ffffff!important;color:var(--ink)!important;
+  border:1px solid var(--border);border-left:5px solid var(--crimson);
+  border-radius:10px;box-shadow:0 1px 3px rgba(16,32,46,.08);
   font-family:"Cormorant Garamond",Georgia,serif!important;
-  font-size:clamp(1.45rem,3.4vw,2.05rem)!important;line-height:1.25!important;
-  font-weight:700!important;font-style:italic;color:var(--gt-navy)!important;
-  background:linear-gradient(90deg,rgba(179,0,27,.10),rgba(255,255,255,.92) 38%,rgba(0,56,208,.12));
-  border-left:6px solid var(--gt-crimson);border-right:6px solid var(--gt-blue);
-  border-radius:14px;box-shadow:0 10px 28px rgba(7,31,92,.14),inset 0 0 0 1px rgba(255,255,255,.9);
-  text-shadow:1px 0 0 #fff,-1px 0 0 #fff,0 1px 0 #fff,0 -1px 0 #fff}
-
-/* Eyebrows / categories / labels: crimson-to-blue, never gold */
-.eyebrow,[class*="eyebrow"],.kicker,.card-cat,.category,.cat-label,label{
-  color:var(--gt-crimson)!important;font-weight:800!important;letter-spacing:.18em}
-article .eyebrow,article [class*="cat"],article .category{color:var(--gt-blue)!important}
-
-/* Headings throughout */
-h2{color:var(--gt-crimson-deep)!important;font-style:italic!important;
-  padding-bottom:.35rem;background:linear-gradient(90deg,var(--gt-crimson),var(--gt-electric)) left bottom/7.5rem 4px no-repeat}
-h3{color:var(--gt-navy)!important;font-style:italic!important}
-h2 em,h3 em{color:var(--gt-blue)!important}
-p,li{line-height:1.65}
-a{color:var(--gt-blue);text-underline-offset:3px}
-a:hover{color:var(--gt-crimson)}
-strong{color:var(--gt-navy)}
-
-/* Sections & cards: stitched textile edge */
-section{border-top:2px solid rgba(179,0,27,.16)}
-article,.card{
-  border:1px solid rgba(7,31,92,.20)!important;border-radius:18px!important;
-  box-shadow:inset 0 5px 0 var(--gt-crimson),inset 0 8px 0 var(--gt-blue),0 12px 30px rgba(32,19,26,.10)!important;
-  background:linear-gradient(180deg,#fff,rgba(255,250,244,.96))!important}
-
-/* Whitewashed turquoise correction: pale turquoise everywhere */
-:root{--gt-turquoise:#d9f6f1;--gt-paper:#d9f6f1;--bg:#d9f6f1!important;--bg-soft:#d9f6f1!important;--surface:#d9f6f1!important;--cell:#d9f6f1!important;--gt-gold-pale:#d9f6f1}
-html,body,header,main,section,article,footer,nav,details,summary,dialog,.wrap,.hero,.topnav,.menu-panel,#menu-panel,.section-head,.shelf-block,.search-front,.search-bar,.card,.card-body,.shop-media,.shop-grid,.no-matches,#please-share,#please-share details,#legal,.snipcart-modal,.snipcart-modal__container,h1,h2,h3,h4,h5,h6,.tagline,[class*="tagline"],.subtitle,.hero-subtitle,input,select,textarea,.btn-ghost,.btn-secondary,.btn-outline{background:#d9f6f1!important;background-image:none!important}
-h1,h2{color:#7f0013!important}h3,h4,h5,h6{color:#071f5c!important}
-/* Hamburger menu: blocked turquoise blocks/panels, all text black */
-.menu-panel,#menu-panel{background:#d9f6f1!important;color:#000!important;border:2px solid #000!important}
-.menu-panel *,#menu-panel *{color:#000!important;text-shadow:none!important}
-.menu-panel .menu-head,#menu-panel .menu-head,.menu-head{background:#40e0d0!important;color:#000!important;border:2px solid #000!important;border-radius:10px;padding:.55rem .8rem;margin:.7rem 0 .45rem}
-.menu-panel a,.menu-panel button,#menu-panel a,#menu-panel button{display:block;background:#8fe8db!important;color:#000!important;border:2px solid #000!important;border-radius:10px;padding:.65rem .85rem;margin:.35rem 0;font-weight:700}
-.menu-panel a:hover,.menu-panel button:hover,#menu-panel a:hover,#menu-panel button:hover{background:#40e0d0!important;color:#000!important}
-.menu-panel .menu-close,#menu-panel .menu-close,.menu-close{background:#40e0d0!important;color:#000!important;border:2px solid #000!important}
-@media (prefers-color-scheme:dark){html,body,header,main,section,article,footer,nav,.menu-panel,#menu-panel,.card,.card-body,#please-share,#legal,h1,h2,h3,h4,h5,h6,.tagline{background:#d9f6f1!important;background-image:none!important}.menu-panel a,.menu-panel button{background:#8fe8db!important;color:#000!important}.menu-panel *,#menu-panel *{color:#000!important}}
-article:nth-of-type(even),.card:nth-of-type(even){
-  box-shadow:inset 0 5px 0 var(--gt-blue),inset 0 8px 0 var(--gt-crimson),0 12px 30px rgba(32,19,26,.10)!important}
-blockquote{border-left:5px solid var(--gt-crimson)!important;color:var(--gt-navy)!important;font-style:italic}
-
-/* Buttons: crimson primary, navy on hover; clear white text */
-button:not(.snipcart-modal__close),.btn,a.btn,.button,a.button,.cta,a.cta{
-  border:2px solid var(--gt-crimson-deep)!important;border-radius:999px!important;
-  background:linear-gradient(135deg,var(--gt-crimson),var(--gt-crimson-deep))!important;
-  color:#fff!important;font-weight:800!important;letter-spacing:.02em;
-  box-shadow:0 8px 20px rgba(179,0,27,.28);transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
-button:not(.snipcart-modal__close):hover,.btn:hover,a.btn:hover,.button:hover,.cta:hover{
-  background:linear-gradient(135deg,var(--gt-electric),var(--gt-navy))!important;
-  border-color:var(--gt-navy)!important;box-shadow:0 10px 24px rgba(0,56,208,.32);transform:translateY(-1px)}
-.btn-secondary,.btn-outline,a.btn-secondary{background:#fff!important;color:var(--gt-navy)!important;border-color:var(--gt-blue)!important}
-.btn-secondary:hover,.btn-outline:hover{background:var(--gt-blue)!important;color:#fff!important}
-:focus-visible{outline:3px solid var(--gt-electric)!important;outline-offset:3px}
-
-/* Nav, search, footer, prices (values unchanged) */
-nav{border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--gt-crimson),#fff,var(--gt-blue)) 1}
-input,select,textarea{border:2px solid rgba(0,56,208,.45)!important;border-radius:999px!important;color:var(--gt-ink)!important;background:#fff!important}
-input:focus,select:focus,textarea:focus{border-color:var(--gt-crimson)!important}
-.price,[class*="price"]{color:var(--gt-crimson-deep)!important;font-weight:900!important}
-footer{border-top:5px solid var(--gt-navy)!important;box-shadow:inset 0 4px 0 var(--gt-crimson)}
-footer a{color:var(--gt-blue)!important}footer a:hover{color:var(--gt-crimson)!important}
-
-/* Dark mode: brighter thread colours, still readable */
+  font-size:clamp(1.35rem,2.6vw,1.8rem)!important;font-weight:600!important;
+  font-style:italic;line-height:1.3!important;text-shadow:none!important;
+}
+h2{color:var(--crimson-dark)!important;font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic;text-shadow:none!important}
+h3{color:#0f3d8f!important;font-style:italic;text-shadow:none!important}
+h2 em,h3 em{color:var(--blue)!important}
+/* Clean GitHub-style cards and sections */
+section{background:transparent}
+article,.card,[class*="card"],[class*="product"]{
+  background:var(--card)!important;color:var(--ink)!important;
+  border:1px solid var(--border)!important;border-radius:12px!important;
+  box-shadow:0 1px 3px rgba(16,32,46,.08)!important;text-shadow:none!important;
+}
+article p,.card p{color:var(--ink)!important}
+[class*="price"],.price{color:var(--crimson-dark)!important;font-weight:700!important}
+.card-cat,.category,.cat-label,label{color:var(--crimson-dark)!important;font-weight:700;letter-spacing:.08em}
+img{border-radius:10px}
+/* Buttons: solid crimson primary, white secondary */
+.btn,a.btn,button.btn,.add,[class*="add-to"],input[type="submit"]{
+  background:var(--crimson)!important;color:#ffffff!important;
+  border:1px solid var(--crimson-dark)!important;border-radius:8px!important;
+  font-weight:600!important;text-shadow:none!important;box-shadow:none!important;
+}
+.btn:hover,a.btn:hover,button.btn:hover{background:var(--crimson-dark)!important}
+.btn-ghost,.btn-secondary,a.btn-ghost{background:#ffffff!important;color:var(--blue)!important;border:1px solid var(--border)!important}
+input,select,textarea{background:#ffffff!important;color:var(--ink)!important;border:1px solid var(--border)!important;border-radius:8px}
+input:focus,select:focus,textarea:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* Header bar: white, bordered, inside the washed-blue layer */
+nav.topnav,header nav,.topnav{
+  background:rgba(255,255,255,.96)!important;color:var(--ink)!important;
+  border:1px solid var(--border)!important;border-radius:12px!important;
+  box-shadow:0 1px 3px rgba(16,32,46,.08)!important;
+}
+/* Hamburger: turquoise blocks, black text */
+nav.topnav button,nav.topnav .menu-btn,.menu-btn,.hamburger{
+  background:var(--turquoise)!important;color:#000000!important;
+  border:1px solid #14b8a6!important;border-radius:8px!important;font-weight:700!important;
+}
+nav.topnav ul,nav.topnav .menu,.menu-panel,.nav-menu{background:#ffffff!important;border:1px solid var(--border);border-radius:12px}
+nav.topnav ul a,nav.topnav .menu a,.menu-panel a,.nav-menu a{
+  display:block;background:var(--turquoise)!important;color:#000000!important;
+  border:1px solid #14b8a6;border-radius:8px;font-weight:700!important;
+  text-decoration:none;text-shadow:none!important;
+}
+nav.topnav ul a:hover,.menu-panel a:hover{background:#99f6e4!important;color:#000000!important}
+/* Tea Room: whitewashed teal */
+#tea-room{
+  background:var(--teal-wash)!important;color:var(--ink)!important;
+  border:1px solid #9fd8cf!important;border-radius:12px!important;
+  box-shadow:0 1px 3px rgba(16,32,46,.08);padding:28px 24px;margin:28px auto;max-width:1120px;
+}
+#tea-room h2,#tea-room h3{color:#0b5d54!important}
+#tea-room p,#tea-room li{color:var(--ink)!important}
+/* About, Share/QR, legal: plain white cards, dark readable text */
+#about,#legal,footer{
+  background:#ffffff!important;color:var(--ink)!important;
+  border:1px solid var(--border)!important;border-radius:12px!important;
+  box-shadow:0 1px 3px rgba(16,32,46,.08);text-shadow:none!important;
+}
+#about{padding:28px 24px;margin:28px auto;max-width:1120px}
+#please-share{
+  background:#ffffff!important;color:var(--ink)!important;
+  border:1px solid var(--border)!important;outline:none!important;
+  border-radius:12px!important;box-shadow:0 1px 3px rgba(16,32,46,.08)!important;
+  padding:28px 24px;margin:28px auto;max-width:1120px;text-shadow:none!important;
+}
+#please-share h2,#please-share p,#please-share li{color:var(--ink)!important}
+#please-share summary{background:var(--turquoise)!important;color:#000000!important;border-radius:8px;font-weight:700}
+footer{margin:28px 14px 14px;padding:24px}
+footer p,footer li,footer a{color:var(--ink)!important}
+footer a:hover{color:var(--crimson)!important}
+/* Keep light surfaces even in system dark mode */
 @media (prefers-color-scheme:dark){
-  :root{--gt-crimson:#ff4d67;--gt-crimson-deep:#ff8296;--gt-blue:#7db0ff;--gt-navy:#bcd4ff;--gt-ink:#f7eef2;--gold:#7db0ff}
-  body{color:#f7eef2}
-  .tagline,[class*="tagline"],.subtitle{background:linear-gradient(90deg,rgba(255,77,103,.20),rgba(10,18,48,.94) 45%,rgba(23,105,255,.24));color:#fff!important;text-shadow:none}
-  article,.card{background:linear-gradient(180deg,#1b1424,#120e1c)!important;border-color:rgba(125,176,255,.35)!important}
-  h2{color:#ff8296!important}h3,strong{color:#bcd4ff!important}
-  input,select,textarea{background:#171126!important;color:#fff!important}
+  :root{--bg:#e3eff7;--paper:#ffffff;--gold:#1447c8;--accent:#b3122e}
+  html{background:var(--crimson)!important}
+  body{background:var(--washed)!important;color:var(--ink)!important}
 }
 @media (max-width:640px){
-  .tagline,[class*="tagline"],.subtitle{font-size:1.35rem!important;padding:.75rem .85rem;border-left-width:5px;border-right-width:5px}
-  h1{line-height:1.05!important}
-  button,.btn,a.btn{min-height:44px}
+  body{margin:8px!important;border-radius:12px}
+  main{padding:0 12px 4px}
+  #tea-room,#about,#please-share{padding:20px 16px}
 }
-@media (prefers-reduced-motion:reduce){button,.btn{transition:none}}
-/* Exact title: GILL & Thorn — italic gold chrome, crimson and dark blue.
-   Gold chrome is mixed across headings, rules, cards and buttons. */
-:root{--gt-gold:#b8860b;--gt-gold-bright:#f6d365;--gt-gold-pale:#fff3b0;--gold:#9a6b00}
-h1{color:#8f0016!important}
-h1 .brand-gill,.brand-gill{
-  text-transform:uppercase!important;font-style:italic!important;font-weight:800!important;
-  background:linear-gradient(180deg,#fff8c9 0%,#f6d365 22%,#b8860b 42%,#dc143c 58%,#8f0016 78%,#f0c75e 100%)!important;
-  -webkit-background-clip:text!important;background-clip:text!important;
-  -webkit-text-fill-color:transparent!important;color:transparent!important;text-shadow:none!important;
-  filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 5px 8px rgba(143,0,22,.35))}
-h1 .brand-thorn,.brand-thorn{
-  font-style:italic!important;font-weight:800!important;
-  background:linear-gradient(180deg,#fff8c9 0%,#f6d365 22%,#b8860b 42%,#1769ff 58%,#071f5c 80%,#f0c75e 100%)!important;
-  -webkit-background-clip:text!important;background-clip:text!important;
-  -webkit-text-fill-color:transparent!important;color:transparent!important;text-shadow:none!important;
-  filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 5px 8px rgba(7,31,92,.35))}
-/* Art and illustrations line directly underneath: prominent and elegant */
-.tagline,[class*="tagline"],.subtitle,.hero-subtitle{
-  border-top:3px solid var(--gt-gold-bright);border-bottom:3px solid var(--gt-gold);
-  background:linear-gradient(90deg,rgba(220,20,60,.14),rgba(255,248,201,.96) 42%,rgba(7,31,92,.16))!important;
-  color:#071f5c!important}
-/* Gold chrome mix across the board */
-h2{background:linear-gradient(90deg,#dc143c,#f6d365 48%,#071f5c) left bottom/9rem 5px no-repeat!important}
-.eyebrow,[class*="eyebrow"],.kicker{color:#8a5a00!important}
-article,.card{box-shadow:inset 0 5px 0 #dc143c,inset 0 8px 0 #f6d365,inset 0 11px 0 #071f5c,0 12px 30px rgba(32,19,26,.12)!important}
-button:not(.snipcart-modal__close),.btn,a.btn,.button,a.button,.cta,a.cta{
-  background:linear-gradient(135deg,#8f0016,#dc143c 38%,#b8860b 72%,#071f5c)!important;border-color:#8a5a00!important}
-button:not(.snipcart-modal__close):hover,.btn:hover,a.btn:hover{
-  background:linear-gradient(135deg,#071f5c,#1769ff 38%,#f6d365 72%,#dc143c)!important}
-nav{border-image:linear-gradient(90deg,#dc143c,#f6d365,#fff,#f6d365,#071f5c) 1!important}
-footer{border-top-color:#b8860b!important;box-shadow:inset 0 4px 0 #dc143c,inset 0 7px 0 #071f5c!important}
-.menu-btn span,.menu-button span,button[aria-label="Open menu"] span{background:#fff!important}
-.menu-panel a,.menu-panel button{background:transparent!important;color:#071f5c!important;border-color:transparent!important;box-shadow:none!important}
-.menu-panel a:hover,.menu-panel button:hover{background:rgba(246,211,101,.25)!important;color:#8f0016!important;transform:none}
-@media (prefers-color-scheme:dark){.tagline,[class*="tagline"]{color:#fff!important;background:linear-gradient(90deg,rgba(220,20,60,.28),rgba(20,16,8,.96) 45%,rgba(7,31,92,.45))!important}}
-/* Title spans in the pages are inline-styled; target them directly. */
-h1>span:first-of-type,.foot-name>span:first-of-type{
-  text-transform:uppercase!important;font-style:italic!important;font-weight:800!important;
-  background:linear-gradient(180deg,#fff8c9 0%,#f6d365 22%,#b8860b 42%,#dc143c 58%,#8f0016 78%,#f0c75e 100%)!important;
-  -webkit-background-clip:text!important;background-clip:text!important;
-  -webkit-text-fill-color:transparent!important;color:transparent!important;text-shadow:none!important;
-  filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 5px 8px rgba(143,0,22,.35))}
-h1>span:last-of-type,.foot-name>span:last-of-type{
-  font-style:italic!important;font-weight:800!important;
-  background:linear-gradient(180deg,#fff8c9 0%,#f6d365 22%,#b8860b 42%,#1769ff 58%,#071f5c 80%,#f0c75e 100%)!important;
-  -webkit-background-clip:text!important;background-clip:text!important;
-  -webkit-text-fill-color:transparent!important;color:transparent!important;text-shadow:none!important;
-  filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 5px 8px rgba(7,31,92,.35))}
-.brand>span:first-of-type{text-transform:uppercase!important;font-style:italic!important;color:#8f0016!important}
-.brand>span:last-of-type{font-style:italic!important;color:#071f5c!important}
-
-/* Turquoise everywhere: every page, heading and hamburger menu panel */
-:root{color-scheme:light;--gt-turquoise:#40e0d0;--gt-paper:#40e0d0;--bg:#40e0d0!important;--bg-soft:#40e0d0!important;--surface:#40e0d0!important;--cell:#40e0d0!important;--ink:#14201f!important;--ink-soft:#243b38!important;--gold:#8f0016!important;--gt-gold:#8f0016;--gt-gold-bright:#8f0016;--gt-gold-pale:#40e0d0}
-html,body{background:#40e0d0!important;background-image:none!important;color:#14201f!important}
-body,header,main,section,article,footer,nav,details,summary,dialog,.wrap,.hero,.topnav,.menu-panel,#menu-panel,.section-head,.shelf-block,.search-front,.search-bar,.card,.card-body,.shop-media,.shop-grid,.no-matches,#please-share,#please-share details,#legal,.snipcart-modal,.snipcart-modal__container{background:#40e0d0!important;background-image:none!important;color:#14201f!important}
-h1,h2,h3,h4,h5,h6,.menu-head{background:#40e0d0!important;background-image:none!important}
-h2{color:#8f0016!important}h3,h4,h5,h6{color:#071f5c!important}
-.over{display:none!important}
-h1 .brand-gill,.brand-gill,h1>span:first-of-type,.foot-name>span:first-of-type{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#b3001b!important;color:#b3001b!important;text-shadow:1.5px 0 0 #fff,-1.5px 0 0 #fff,0 1.5px 0 #fff,0 -1.5px 0 #fff!important;filter:none!important}
-h1 .brand-thorn,.brand-thorn,h1>span:last-of-type,.foot-name>span:last-of-type{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#0038d0!important;color:#0038d0!important;text-shadow:1.5px 0 0 #fff,-1.5px 0 0 #fff,0 1.5px 0 #fff,0 -1.5px 0 #fff!important;filter:none!important}
-h1{color:#071f5c!important}h1 em{color:#b3001b!important}
-.tagline,[class*="tagline"],.subtitle,.hero-subtitle{background:#40e0d0!important;background-image:none!important;color:#071f5c!important;border-top-color:#b3001b!important;border-bottom-color:#0038d0!important;text-shadow:none!important;box-shadow:none!important}
-p,li,.lede,.desc,.format,figcaption,.shop-note,.search-status,footer p,footer li,#please-share p,#please-share li{color:#14201f!important}
-a{color:#0038d0!important}a:hover{color:#8f0016!important}
-.eyebrow,[class*="eyebrow"],.kicker,.card-cat,.category,.cat-label,.status,.menu-head{color:#8f0016!important;background:#40e0d0!important}
-.menu-panel{border-color:#071f5c!important;box-shadow:0 18px 44px rgba(7,31,92,.35)!important}
-.menu-panel a,.menu-panel button{background:#40e0d0!important;color:#071f5c!important}
-.menu-panel a:hover,.menu-panel button:hover{background:#25c9b8!important;color:#8f0016!important}
-article,.card{border-color:rgba(7,31,92,.55)!important;box-shadow:inset 0 5px 0 #b3001b,inset 0 -8px 0 #0038d0,0 12px 30px rgba(7,31,92,.22)!important}
-input,select,textarea{background:#40e0d0!important;color:#14201f!important;border-color:#071f5c!important}
-input::placeholder,textarea::placeholder{color:#243b38!important;opacity:1}
-.btn-ghost,.btn-secondary,.btn-outline,a.btn-ghost,a.btn-secondary{background:#40e0d0!important;color:#071f5c!important;border-color:#0038d0!important}
-button:not(.snipcart-modal__close),.btn,a.btn,.button,a.button,.cta,a.cta{background:linear-gradient(135deg,#8f0016,#dc143c 55%,#071f5c)!important;color:#fff!important;border-color:#071f5c!important}
-#please-share h2,#please-share summary{color:#8f0016!important;background:#40e0d0!important}
-#please-share a{color:#0038d0!important}
-footer{border-top-color:#b3001b!important;box-shadow:inset 0 4px 0 #b3001b,inset 0 7px 0 #0038d0!important}
-nav{border-image:none!important}
-@media (prefers-color-scheme:dark){html,body,header,main,section,article,footer,nav,.menu-panel,#menu-panel,.card,.card-body,#please-share,#legal,h1,h2,h3,h4,h5,h6,.tagline{background:#40e0d0!important;background-image:none!important;color:#14201f!important}p,li,.lede,.desc,.format,figcaption{color:#14201f!important}}
-
-/* Whitewashed turquoise correction: pale turquoise everywhere */
-:root{--gt-turquoise:#d9f6f1;--gt-paper:#d9f6f1;--bg:#d9f6f1!important;--bg-soft:#d9f6f1!important;--surface:#d9f6f1!important;--cell:#d9f6f1!important;--gt-gold-pale:#d9f6f1}
-html,body,header,main,section,article,footer,nav,details,summary,dialog,.wrap,.hero,.topnav,.menu-panel,#menu-panel,.section-head,.shelf-block,.search-front,.search-bar,.card,.card-body,.shop-media,.shop-grid,.no-matches,#please-share,#please-share details,#legal,.snipcart-modal,.snipcart-modal__container,h1,h2,h3,h4,h5,h6,.tagline,[class*="tagline"],.subtitle,.hero-subtitle,input,select,textarea,.btn-ghost,.btn-secondary,.btn-outline{background:#d9f6f1!important;background-image:none!important}
-h1,h2{color:#7f0013!important}h3,h4,h5,h6{color:#071f5c!important}
-.eyebrow,.kicker,.card-cat,.category,.cat-label,.status{background:#d9f6f1!important}
-#please-share h2,#please-share summary{background:#d9f6f1!important;color:#7f0013!important}
-/* Hamburger menu: blocked turquoise blocks/panels, all text black */
-.menu-panel,#menu-panel{background:#d9f6f1!important;color:#000!important;border:2px solid #000!important}
-.menu-panel *,#menu-panel *{color:#000!important;text-shadow:none!important}
-.menu-panel .menu-head,#menu-panel .menu-head{background:#40e0d0!important;color:#000!important;border:2px solid #000!important;border-radius:10px;padding:.55rem .8rem;margin:.7rem 0 .45rem}
-.menu-panel a,.menu-panel button,#menu-panel a,#menu-panel button{display:block;background:#8fe8db!important;color:#000!important;border:2px solid #000!important;border-radius:10px;padding:.65rem .85rem;margin:.35rem 0;font-weight:700}
-.menu-panel a:hover,.menu-panel button:hover,#menu-panel a:hover,#menu-panel button:hover{background:#40e0d0!important;color:#000!important}
-@media (prefers-color-scheme:dark){html,body,header,main,section,article,footer,nav,.menu-panel,#menu-panel,.card,.card-body,#please-share,#legal,h1,h2,h3,h4,h5,h6,.tagline{background:#d9f6f1!important;background-image:none!important}.menu-panel a,.menu-panel button{background:#8fe8db!important;color:#000!important}.menu-panel *,#menu-panel *{color:#000!important}}
-
-/* FINAL: blue-gray and crimson backgrounds everything; Tea Room only whitewashed teal */
-:root{--bg:#a9bccd!important;--bg-soft:#a9bccd!important;--surface:#c3d0de!important;--cell:#c3d0de!important;--gt-paper:#a9bccd;--ink:#101820!important;--ink-soft:#243447!important}
-html,body,header,main,.wrap,.hero,.topnav,nav{background:#a9bccd!important;background-image:none!important;color:#101820!important}
-section,.shelf-block,.section-head,.search-front,.search-bar,#legal{background:#a9bccd!important;background-image:none!important;color:#101820!important}
-main>section:nth-of-type(even),#about,#please-share{background:#8f0016!important;background-image:none!important;color:#fff!important}
-main>section:nth-of-type(even) p,main>section:nth-of-type(even) li,#about p,#about li,#please-share p,#please-share li{color:#fff!important}
-main>section:nth-of-type(even) a,#about a,#please-share a{color:#fff!important;text-decoration:underline}
-h1{background:#a9bccd!important;background-image:none!important;color:#071f5c!important}
-h2{background:#8f0016!important;background-image:none!important;color:#fff!important;padding:.35em .6em;border-radius:10px}
-h3,h4,h5,h6{background:#a9bccd!important;background-image:none!important;color:#071f5c!important}
-article,.card,.card-body,.shop-media{background:#c3d0de!important;background-image:none!important;color:#101820!important}
-article p,article li,.card p,.card li,.desc,.format,figcaption{color:#101820!important}
-article h3,.card h3,article h4,.card h4{background:#c3d0de!important;color:#7f0013!important}
-input,select,textarea{background:#c3d0de!important;color:#101820!important;border-color:#071f5c!important}
-.tagline,[class*="tagline"],.subtitle,.hero-subtitle{background:#8f0016!important;background-image:none!important;color:#fff!important;border-color:#071f5c!important}
-footer{background:#8f0016!important;background-image:none!important;color:#fff!important}
-footer p,footer li,footer a{color:#fff!important}
-footer h2,footer h3,footer h4{background:#8f0016!important;color:#fff!important}
-#please-share details{background:#a9bccd!important;color:#101820!important}
-#please-share summary{background:#a9bccd!important;color:#7f0013!important}
-#please-share details p,#please-share details li,#please-share details a{color:#101820!important}
-.over{display:none!important}
-/* Tea Room ONLY whitewashed teal */
-#tea-room,#tea-room section,#tea-room article,#tea-room .card,#tea-room .card-body,#tea-room details{background:#d9f6f1!important;background-image:none!important;color:#101820!important}
-#tea-room h2{background:#d9f6f1!important;color:#7f0013!important}
-#tea-room h3,#tea-room h4{background:#d9f6f1!important;color:#071f5c!important}
-#tea-room p,#tea-room li{color:#101820!important}
-/* Hamburger: turquoise blocks, black wording */
-.menu-panel,#menu-panel{background:#a9bccd!important;background-image:none!important;color:#000!important;border:2px solid #000!important}
-.menu-panel *,#menu-panel *{color:#000!important;text-shadow:none!important}
-.menu-panel .menu-head,#menu-panel .menu-head{background:#40e0d0!important;color:#000!important;border:2px solid #000!important;border-radius:10px;padding:.55rem .8rem;margin:.7rem 0 .45rem}
-.menu-panel a,.menu-panel button,#menu-panel a,#menu-panel button{display:block;background:#8fe8db!important;background-image:none!important;color:#000!important;border:2px solid #000!important;border-radius:10px;padding:.65rem .85rem;margin:.35rem 0;font-weight:700;text-decoration:none!important}
-.menu-panel a:hover,.menu-panel button:hover{background:#40e0d0!important;color:#000!important}
-@media (prefers-color-scheme:dark){html,body,header,main,section,.hero,.topnav{background:#a9bccd!important;background-image:none!important;color:#101820!important}main>section:nth-of-type(even),#about,#please-share,footer{background:#8f0016!important;color:#fff!important}#tea-room{background:#d9f6f1!important;color:#101820!important}.menu-panel{background:#a9bccd!important}.menu-panel a,.menu-panel button{background:#8fe8db!important;color:#000!important}.menu-panel *{color:#000!important}}
